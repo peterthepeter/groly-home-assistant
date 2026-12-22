@@ -12,6 +12,9 @@ from homeassistant.util import dt as dt_util
 from . import alexa, sync
 from .api import Client, Failure, require
 
+STATUS_INTERVAL = 10 * 60
+STALE_AFTER = 25 * 60
+
 DOMAIN = "groly"
 PLATFORMS = ["todo", "binary_sensor", "sensor"]
 
@@ -35,6 +38,7 @@ class Hub:
         self.wake = asyncio.Event()
         self.dirty = set()
         self.full = False
+        self.next_status = 0
         self.needs_confirmation = False
         self.data = {"lists": [], "items": [], "deleted": []}
         self.error = None
@@ -58,7 +62,7 @@ class Hub:
 
     @property
     def stale(self):
-        return time() - self.state["last"] >= 180
+        return time() - self.state["last"] >= STALE_AFTER
 
     @property
     def connected(self):
@@ -140,6 +144,7 @@ class Hub:
             if confirm:
                 data, last = await self.client.confirm()
                 self.state["last"] = last
+                self.next_status = monotonic() + STATUS_INTERVAL
                 self.needs_confirmation = False
             else:
                 data = await self.client.snapshot()
@@ -175,6 +180,7 @@ class Hub:
             await self.publish_policies()
 
     async def heartbeat(self):
+        # Check pending work locally every minute, independent of status POSTs.
         delay = 60
         due = monotonic() + 3600
         while True:
@@ -184,9 +190,10 @@ class Hub:
                     if self.needs_confirmation or self.error or self.stale:
                         await self.refresh(True)
                         self.schedule()
-                    else:
+                    elif monotonic() >= self.next_status:
                         try:
                             self.state["last"] = await self.client.status(self.data)
+                            self.next_status = monotonic() + STATUS_INTERVAL
                         except Failure as err:
                             if err.code != "conflict":
                                 await self.failed(err)
@@ -214,7 +221,8 @@ class Hub:
                         return
                     delay = 62 if err.code == "limited" else 60
                 else:
-                    delay = 60
+                    # A reconnect can shift the next confirmation between ticks.
+                    delay = max(0, min(60, min(due, self.next_status) - monotonic()))
 
     async def listen(self):
         delay = 2

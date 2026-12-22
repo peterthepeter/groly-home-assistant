@@ -42,7 +42,7 @@
       "ambiguous": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste.",
       "waiting": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste.",
       "alexa": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert.",
-      "stale": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut.",
+      "stale": "Seit 25 Minuten keine Bestätigung. Teste die Verbindung erneut.",
       "storage": "Prüfe freien Speicherplatz und Schreibrechte.",
       "capacity": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100.",
       "empty": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen."
@@ -65,7 +65,7 @@
       "ambiguous": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste.",
       "waiting": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste.",
       "alexa": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert.",
-      "stale": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut.",
+      "stale": "Seit 25 Minuten keine Bestätigung. Teste die Verbindung erneut.",
       "storage": "Prüfe freien Speicherplatz und Schreibrechte.",
       "capacity": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100.",
       "empty": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen.",
@@ -239,7 +239,7 @@
       "ambiguous": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste.",
       "waiting": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste.",
       "alexa": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert.",
-      "stale": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut.",
+      "stale": "Seit 25 Minuten keine Bestätigung. Teste die Verbindung erneut.",
       "storage": "Prüfe freien Speicherplatz und Schreibrechte.",
       "capacity": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100.",
       "empty": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen."
@@ -262,7 +262,7 @@
       "ambiguous": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste.",
       "waiting": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste.",
       "alexa": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert.",
-      "stale": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut.",
+      "stale": "Seit 25 Minuten keine Bestätigung. Teste die Verbindung erneut.",
       "storage": "Prüfe freien Speicherplatz und Schreibrechte.",
       "capacity": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100.",
       "empty": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen.",
@@ -333,7 +333,7 @@
       "message": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert."
     },
     "stale": {
-      "message": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut."
+      "message": "Seit 25 Minuten keine Bestätigung. Teste die Verbindung erneut."
     },
     "storage": {
       "message": "Prüfe freien Speicherplatz und Schreibrechte."

@@ -42,7 +42,7 @@
       "ambiguous": "Resolve duplicate open titles and details on each list first.",
       "waiting": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list.",
       "alexa": "Check the account and list in Alexa Devices. Sync is paused for this list.",
-      "stale": "No confirmation for three minutes. Test the connection again.",
+      "stale": "No confirmation for 25 minutes. Test the connection again.",
       "storage": "Check available disk space and storage permissions.",
       "capacity": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items.",
       "empty": "Verify the empty list in Alexa, then choose Restore in Groly options."
@@ -65,7 +65,7 @@
       "ambiguous": "Resolve duplicate open titles and details on each list first.",
       "waiting": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list.",
       "alexa": "Check the account and list in Alexa Devices. Sync is paused for this list.",
-      "stale": "No confirmation for three minutes. Test the connection again.",
+      "stale": "No confirmation for 25 minutes. Test the connection again.",
       "storage": "Check available disk space and storage permissions.",
       "capacity": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items.",
       "empty": "Verify the empty list in Alexa, then choose Restore in Groly options.",
@@ -239,7 +239,7 @@
       "ambiguous": "Resolve duplicate open titles and details on each list first.",
       "waiting": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list.",
       "alexa": "Check the account and list in Alexa Devices. Sync is paused for this list.",
-      "stale": "No confirmation for three minutes. Test the connection again.",
+      "stale": "No confirmation for 25 minutes. Test the connection again.",
       "storage": "Check available disk space and storage permissions.",
       "capacity": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items.",
       "empty": "Verify the empty list in Alexa, then choose Restore in Groly options."
@@ -262,7 +262,7 @@
       "ambiguous": "Resolve duplicate open titles and details on each list first.",
       "waiting": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list.",
       "alexa": "Check the account and list in Alexa Devices. Sync is paused for this list.",
-      "stale": "No confirmation for three minutes. Test the connection again.",
+      "stale": "No confirmation for 25 minutes. Test the connection again.",
       "storage": "Check available disk space and storage permissions.",
       "capacity": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items.",
       "empty": "Verify the empty list in Alexa, then choose Restore in Groly options.",
@@ -333,7 +333,7 @@
       "message": "Check the account and list in Alexa Devices. Sync is paused for this list."
     },
     "stale": {
-      "message": "No confirmation for three minutes. Test the connection again."
+      "message": "No confirmation for 25 minutes. Test the connection again."
     },
     "storage": {
       "message": "Check available disk space and storage permissions."
