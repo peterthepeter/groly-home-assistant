@@ -1,6 +1,7 @@
 """One origin, no redirects, no cookies, no inherited proxies."""
 
 import ipaddress
+import json
 import re
 import socket
 import time
@@ -198,29 +199,40 @@ class Client:
         self.identity = data["connectionId"]
         return data
 
+    async def status(self, data):
+        """Acknowledge only a snapshot validated for this connection."""
+        require(data["connectionId"] == self.identity, "identity")
+        body = {k: data[k] for k in ("connectionId", "revision")}
+        result = await self.json("/status", body)
+        require(
+            integer(result.get("apiVersion"))
+            and result["apiVersion"] == 1
+            and integer(result.get("revision"))
+            and all(result.get(k) == v for k, v in body.items())
+            and integer(result.get("lastConfirmedAt"))
+            and 0 < result["lastConfirmedAt"] < 253402300800
+        )
+        return result["lastConfirmedAt"]
+
     async def confirm(self):
         for attempt in range(2):
             data = await self.snapshot()
-            body = {k: data[k] for k in ("connectionId", "revision")}
             try:
-                result = await self.json("/status", body)
+                return data, await self.status(data)
             except Failure as exc:
                 if attempt or exc.code != "conflict":
                     raise
-                continue
-            require(
-                integer(result.get("apiVersion"))
-                and result["apiVersion"] == 1
-                and integer(result.get("revision"))
-                and all(result.get(k) == v for k, v in body.items())
-                and integer(result.get("lastConfirmedAt"))
-                and 0 < result["lastConfirmedAt"] < 253402300800
-            )
-            return data, result["lastConfirmedAt"]
 
     async def events(self):
         async with self.request("/events") as response:
             async for line in response.content:
-                if line.startswith(b"data:"):
+                if not line.startswith(b"data:"):
+                    continue
+                event = json.loads(line[5:])
+                require(isinstance(event, dict))
+                if event.get("type") == "changed":
+                    require(identifier(event.get("listId")))
+                    yield event["listId"]
+                else:
                     yield None
         raise Failure("cannot_connect")

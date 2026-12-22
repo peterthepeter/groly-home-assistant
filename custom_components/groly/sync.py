@@ -153,7 +153,7 @@ async def outbound(hub, lid, remote, action, gid, aid, item):
         await hub.save()
         raise Failure("changed")
     await alexa.send(hub.hass, pair["target"], remote, action, aid, desired)
-    hub.wake.set()
+    hub.schedule(lid)
 
 
 def resolve(pair, remote):
@@ -230,7 +230,7 @@ async def retire(hub, lid, remote, gid, aid, item):
     await alexa.remove_completed(hub.hass, pair["target"], remote, aid)
     op["ack"] = True
     await hub.save()
-    hub.wake.set()
+    hub.schedule(lid)
 
 
 async def reconcile(hub, lid):
@@ -343,7 +343,7 @@ async def reconcile(hub, lid):
                 isChecked=current[1],
                 **patch,
             )
-            hub.wake.set()
+            hub.schedule(lid)
             return
     for text, gid in local.items():
         if gid in links:
@@ -361,7 +361,7 @@ async def reconcile(hub, lid):
                 all(text.capitalize() != x.capitalize() for x in local), "ambiguous"
             )
             await mutate(hub, lid, "add", [aid, remote[aid]], **fields(text))
-            hub.wake.set()
+            hub.schedule(lid)
             return
     if dirty:
         await hub.save()

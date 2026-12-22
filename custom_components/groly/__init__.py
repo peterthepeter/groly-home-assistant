@@ -1,7 +1,7 @@
 """Groly shopping lists."""
 
 import asyncio
-from time import time
+from time import monotonic, time
 
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
@@ -33,6 +33,9 @@ class Hub:
         }
         self.lock = asyncio.Lock()
         self.wake = asyncio.Event()
+        self.dirty = set()
+        self.full = False
+        self.needs_confirmation = False
         self.data = {"lists": [], "items": [], "deleted": []}
         self.error = None
         self.issues = {}
@@ -73,6 +76,33 @@ class Hub:
         if self.publish_policies:
             await self.publish_policies()
 
+    def schedule(self, lid=None):
+        if lid is None:
+            self.full = True
+        else:
+            self.dirty.add(lid)
+        self.wake.set()
+
+    def subscribe(self, lid, obj):
+        # Alexa Devices broadcasts coordinator updates, including our own
+        # refreshes. Compare a detached copy of this list only.
+        def contents():
+            try:
+                return alexa.rows(obj) if obj.available else None
+            except (Failure, AttributeError, KeyError):
+                return None
+
+        previous = contents()
+
+        def updated(_):
+            nonlocal previous
+            current = contents()
+            if current != previous:
+                previous = current
+                self.schedule(lid)
+
+        return obj.async_subscribe_updates(updated)
+
     def subscriptions(self):
         for lid, (obj, unsubscribe) in list(self.listeners.items()):
             if lid not in self.pairs or lid not in self.lists or self.stopped:
@@ -91,10 +121,18 @@ class Hub:
                 if self.listeners[lid][0] is obj:
                     continue
                 self.listeners.pop(lid)[1]()
-            self.listeners[lid] = (
-                obj,
-                obj.async_subscribe_updates(lambda _: self.wake.set()),
-            )
+            self.listeners[lid] = (obj, self.subscribe(lid, obj))
+
+    async def failed(self, err):
+        self.needs_confirmation = True
+        self.error = err.code
+        if err.code in ("invalid_auth", "identity"):
+            self.data = {"lists": [], "items": [], "deleted": []}
+            self.subscriptions()
+            if self.publish:
+                self.entry.async_start_reauth(self.hass)
+        if self.publish:
+            await self.publish()
 
     async def refresh(self, confirm=False):
         require(not self.stopped, "cannot_connect")
@@ -102,17 +140,11 @@ class Hub:
             if confirm:
                 data, last = await self.client.confirm()
                 self.state["last"] = last
+                self.needs_confirmation = False
             else:
                 data = await self.client.snapshot()
         except Failure as err:
-            self.error = err.code
-            if err.code in ("invalid_auth", "identity"):
-                self.data = {"lists": [], "items": [], "deleted": []}
-                self.subscriptions()
-                if self.publish:
-                    self.entry.async_start_reauth(self.hass)
-            if self.publish:
-                await self.publish()
+            await self.failed(err)
             raise
         self.data = data
         self.last_sync = dt_util.utcnow()
@@ -144,11 +176,38 @@ class Hub:
 
     async def heartbeat(self):
         delay = 60
+        due = monotonic() + 3600
         while True:
             await asyncio.sleep(delay)
             async with self.lock:
                 try:
-                    await self.refresh(True)
+                    if self.needs_confirmation or self.error or self.stale:
+                        await self.refresh(True)
+                        self.schedule()
+                    else:
+                        try:
+                            self.state["last"] = await self.client.status(self.data)
+                        except Failure as err:
+                            if err.code != "conflict":
+                                await self.failed(err)
+                                raise
+                            await self.refresh(True)
+                            self.schedule()
+                    if monotonic() >= due:
+                        due = monotonic() + 3600
+                        self.schedule()
+                    # A lost write reply or an unavailable provider must not
+                    # wait for the hourly sweep. Never re-send unresolved writes.
+                    for lid, pair in self.pairs.items():
+                        if "out" in pair or self.issues.get(lid) in (
+                            "alexa",
+                            "pending",
+                            "conflict",
+                            "missing",
+                        ):
+                            self.schedule(lid)
+                    if pending := self.state.get("pending"):
+                        self.schedule(pending["body"]["listId"])
                 except Failure as err:
                     self.error = err.code
                     if err.code in ("invalid_auth", "identity"):
@@ -156,34 +215,52 @@ class Hub:
                     delay = 62 if err.code == "limited" else 60
                 else:
                     delay = 60
-                    self.wake.set()
 
     async def listen(self):
         delay = 2
+        reconnecting = False
         while True:
+            started = monotonic()
             try:
-                async for _ in self.client.events():
-                    self.wake.set()
-                    delay = 2
+                async for lid in self.client.events():
+                    if reconnecting:
+                        self.needs_confirmation = True
+                        reconnecting = False
+                        self.schedule()
+                    else:
+                        self.schedule(lid)
             except Failure as err:
-                self.wake.set()
+                reconnecting = True
                 if err.code in ("invalid_auth", "identity"):
+                    async with self.lock:
+                        await self.failed(err)
                     return
+                # Opening a stream always emits refresh. A proxy repeatedly
+                # closing it immediately must not reset the backoff.
+                if monotonic() - started >= 40:
+                    delay = 2
                 await asyncio.sleep(62 if err.code == "limited" else delay)
                 delay = min(60, delay * 2)
 
     async def worker(self):
         delay = 2
-        self.wake.set()
+        self.schedule()
         while True:
             await self.wake.wait()
             await asyncio.sleep(2)
             self.wake.clear()
+            full, targets = self.full, self.dirty
+            self.full, self.dirty = False, set()
             try:
                 async with self.lock:
-                    await self.refresh()
+                    full |= self.needs_confirmation
+                    await self.refresh(self.needs_confirmation)
+                    if pending := self.state.get("pending"):
+                        targets.add(pending["body"]["listId"])
                     await sync.replay(self)
-                for lid in list(self.pairs):
+                    if full:
+                        targets.update(self.pairs)
+                for lid in sorted(targets):
                     async with self.lock:
                         if lid not in self.pairs:
                             continue
@@ -223,6 +300,8 @@ class Hub:
                     self.error = err.code
                 await asyncio.sleep(62 if err.code == "limited" else delay)
                 delay = min(60, delay * 2)
+                self.full |= full
+                self.dirty.update(targets)
                 self.wake.set()
 
 

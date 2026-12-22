@@ -173,7 +173,7 @@ class Options(config_entries.OptionsFlow):
             async with hub.lock:
                 try:
                     await hub.refresh(True)
-                    hub.wake.set()
+                    hub.schedule()
                 except Failure:
                     pass
         issue = next(iter(hub.issues.values()), None)
@@ -372,7 +372,8 @@ class Options(config_entries.OptionsFlow):
                             hub.pairs[lid].clear()
                             hub.pairs[lid].update(old)
                         raise
-                    hub.wake.set()
+                    for lid in changes:
+                        hub.schedule(lid)
             return self.async_create_entry(title="", data={})
         except Failure as err:
             return self.async_abort(reason=err.code)
@@ -421,7 +422,7 @@ class Options(config_entries.OptionsFlow):
                     except Failure:
                         del hub.pairs[self.lid]
                         raise
-                    hub.wake.set()
+                    hub.schedule(self.lid)
                 return self.async_create_entry(title="", data={})
             except Failure as err:
                 return self.async_abort(reason=err.code)
@@ -508,7 +509,7 @@ class Options(config_entries.OptionsFlow):
                         pair.clear()
                         pair.update(old)
                         raise
-                    hub.wake.set()
+                    hub.schedule(lid)
                 return self.async_create_entry(title="", data={})
             except Failure as err:
                 return self.async_abort(reason=err.code)

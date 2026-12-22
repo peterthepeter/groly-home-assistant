@@ -86,9 +86,9 @@ class ShoppingList(TodoListEntity):
                         )
                         patch.update(itemId=uid, version=before[uid]["version"])
                     await mutate(hub, self.lid, action, **patch)
-                hub.wake.set()
+                hub.schedule(self.lid)
         except Failure as err:
-            hub.wake.set()
+            hub.schedule(self.lid)
             raise HomeAssistantError(
                 translation_domain="groly", translation_key=err.code
             ) from None

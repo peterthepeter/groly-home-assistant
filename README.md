@@ -51,6 +51,8 @@ Alexa uses its default shopping list for ordinary shopping requests. For another
 
 ### What happens when I check something off?
 
+Groly and Alexa Devices notify Home Assistant when a list changes. The integration checks the affected pair and sends Groly a small connection confirmation every minute. It checks all pairs at startup, after reconnecting and once an hour. If Amazon misses a notification, a change may take up to an hour to appear while both services are online.
+
 **Automatic deletion is on by default for new pairs.** Once Groly and Alexa both show a linked item as completed, the integration permanently deletes the Amazon copy. The item stays checked in Groly and its Home Assistant list. Reopen it in Groly to send it back to Alexa.
 
 To change this, open **Settings → Devices & services → Groly → ⚙ → Automatic deletion on Amazon**. Check the lists where you want deletion enabled, uncheck the others and select **OK**. You can see the setting for each pair under **Diagnostics** on the Groly device.
