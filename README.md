@@ -4,39 +4,39 @@ Bring your [Groly](https://github.com/peterthepeter/groly) shopping lists into H
 
 **New to Groly?** [Set up the Groly app and server](https://github.com/peterthepeter/groly#readme) first. This repository provides the Home Assistant integration.
 
-[Install](#1-install-groly) · [Connect](#2-connect-your-lists) · [Alexa](#3-add-alexa-voice-control-optional) · [Updates](#updates-and-versions) · [Get help](#if-something-is-missing)
+[Start in Groly](#1-start-in-groly) · [Install](#2-install-via-hacs) · [Connect](#3-connect-your-lists) · [Alexa](#4-add-alexa-voice-control-optional) · [Updates](#updates-and-versions) · [Get help](#if-something-is-missing)
 
-## Before you start
+You need Home Assistant **2026.11 or newer**, administrator access and [HACS](https://www.hacs.xyz/docs/use/) set up. Home Assistant must be able to reach your Groly server.
 
-- Use Home Assistant **2026.11 or newer**.
-- In Groly, look for **Settings → Integrations → Home Assistant**. If the option is missing, you need a Groly version that includes it.
-- Make sure Home Assistant can reach your Groly server. Alexa is optional.
+## 1. Start in Groly
 
-## 1. Install Groly
+1. Open **Settings → Integrations → Home Assistant** in Groly. If this option is missing, update Groly to a version that supports Home Assistant.
+2. Select the shopping lists you want to share and tap **Next**. You can only share lists you own.
+3. Keep Groly open. You’ll need the server address and key shown here after Home Assistant restarts.
 
-1. In Home Assistant, open **HACS → ⋮ → Custom repositories**.
-2. Paste the GitHub address below, choose **Integration** and select **Add**.
+## 2. Install via HACS
 
-   ```text
-   https://github.com/peterthepeter/groly-home-assistant
-   ```
+1. In Groly, tap **Install via HACS**. If My Home Assistant asks for an address, enter your **Home Assistant** address.
+2. Open the link, confirm adding the repository if prompted and select **Download** for Groly in HACS. Choose the latest stable release.
+3. Restart Home Assistant.
 
-3. Find **Groly** in HACS, select **Download** and choose the latest stable release.
-4. Restart Home Assistant, then connect your shopping lists.
+**If the link doesn’t open HACS**, open **HACS → ⋮ → Custom repositories** in Home Assistant. Paste the following address, choose **Integration** and select **Add**. Then find **Groly** in HACS, download it and restart Home Assistant.
 
-Already using a manually installed copy? Back up Home Assistant before switching. After restarting, check that HACS lists Groly as downloaded. If your lists are already visible, keep your existing connection and skip step 2.
+```text
+https://github.com/peterthepeter/groly-home-assistant
+```
 
-## 2. Connect your lists
+## 3. Connect your lists
 
-1. In **Groly**, open **Settings → Integrations → Home Assistant**. Choose the shopping lists you want to share. Only lists you own are available.
-2. Keep the setup guide open. In **Home Assistant**, go to **Settings → Devices & services → Add integration** and search for **Groly**.
-3. Copy the server address and key from Groly into their separate fields. Confirm the connection and finish setup in Groly.
+1. In Home Assistant, open **Settings → Devices & services → Add integration** and search for **Groly**.
+2. Copy the **Groly server address** and **key** from Groly into their separate fields and confirm.
+3. Return to Groly. When the connection is confirmed, tap **Done**.
 
 Open **To-do lists** in the Home Assistant sidebar. Each shared list appears automatically. Add an item in Home Assistant and check that it appears in Groly.
 
 **Want a dashboard list?** Edit your dashboard, add a **To-do list** card and choose a Groly list.
 
-## 3. Add Alexa voice control (optional)
+## 4. Add Alexa voice control (optional)
 
 1. Set up [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/) in Home Assistant with your Amazon account.
 2. Go to **Settings → Devices & services → Groly**. Select the gear, then **Pair with Alexa**.
@@ -65,7 +65,7 @@ Open **Settings → Devices & services → Groly** to see the integration versio
 2. HACS checks tracked repositories for updates automatically. Look under **Settings → Updates** in Home Assistant. You can also check [GitHub Releases](https://github.com/peterthepeter/groly-home-assistant/releases) for changes.
 3. Back up Home Assistant, install the update and restart Home Assistant. Check the version and your paired lists. Keep your existing Groly connection.
 
-If no update appears, check the [HACS update entity](https://www.hacs.xyz/docs/use/entities/update/) for Groly. A manually copied folder alone does not set up HACS tracking.
+If no update appears, check the [HACS update entity](https://www.hacs.xyz/docs/use/entities/update/) for Groly.
 
 ## If something is missing
 
