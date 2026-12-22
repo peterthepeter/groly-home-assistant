@@ -1,0 +1,379 @@
+{
+  "title": "Groly",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Groly verbinden",
+        "description": "Öffne in Groly Einstellungen → Integrationen → Home Assistant. Kopiere Adresse und Schlüssel getrennt. Nur eigene freigegebene Einkaufslisten erscheinen hier.",
+        "data": {
+          "url": "Serveradresse",
+          "key": "Groly-Schlüssel",
+          "allow_http": "Lokales HTTP für diese Verbindung erlauben"
+        },
+        "data_description": {
+          "url": "Zum Beispiel https://groly.example.com. Die Adresse muss von Home Assistant erreichbar sein.",
+          "key": "Füge den in Groly angezeigten Schlüssel ein. Schütze deine HA-Sicherungen.",
+          "allow_http": "HTTP überträgt Schlüssel und Einkaufsdaten im Klartext. Nur im vertrauenswürdigen privaten Netz aktivieren."
+        }
+      },
+      "confirm": {
+        "title": "Server und Schlüssel geprüft",
+        "description": "Freigegebene Listen gefunden — {count}. Bestätige jetzt die Verbindung. Fehlen Listen, gib sie in Groly frei."
+      }
+    },
+    "create_entry": {
+      "connected": "Verbunden um {last}. Deine Listen ({count}) findest du unter To-do-Listen.\n\nOptional kannst du über das Zahnrad bei Groly → Mit Alexa verbinden einzelne Listen koppeln."
+    },
+    "error": {
+      "address": "Gib die Serveradresse ohne Pfad, Benutzername oder Abfrage ein.",
+      "http": "Nutze HTTPS oder erlaube HTTP ausdrücklich für eine private Adresse.",
+      "invalid_auth": "Prüfe den Schlüssel. Nach einem Austausch richte Groly mit dem neuen Schlüssel erneut ein.",
+      "invalid_data": "Prüfe die Groly-Version. Die Antwort war unvollständig oder inkompatibel.",
+      "identity": "Nutze den bisherigen Server und dieselbe Verbindung. Füge andere Verbindungen separat hinzu.",
+      "cannot_connect": "Prüfe Adresse und Netzwerk von Home Assistant aus. Weiterleitungen sind gesperrt.",
+      "tls": "Prüfe Zertifikat, Servernamen und Zertifikatskette.",
+      "limited": "Zu viele Anfragen. Warte mindestens eine Minute.",
+      "forbidden": "Prüfe Eigentümer und Listenfreigabe in Groly.",
+      "missing": "Artikel fehlt. Aktualisiere die Liste.",
+      "invalid": "Prüfe Titel und Zusatzangabe. Verwende jeweils höchstens 512 Zeichen.",
+      "conflict": "Groly wurde geändert. Prüfe vor dem nächsten Versuch die aktuelle Liste.",
+      "changed": "Die Auswahl hat sich geändert. Öffne die Vorschau erneut.",
+      "pending": "Vorgang unbestätigt. Prüfe beide Listen. Trenne bei Bedarf die Zuordnung und prüfe eine neue Vorschau.",
+      "ambiguous": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste.",
+      "waiting": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste.",
+      "alexa": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert.",
+      "stale": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut.",
+      "storage": "Prüfe freien Speicherplatz und Schreibrechte.",
+      "capacity": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100.",
+      "empty": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen."
+    },
+    "abort": {
+      "address": "Gib die Serveradresse ohne Pfad, Benutzername oder Abfrage ein.",
+      "http": "Nutze HTTPS oder erlaube HTTP ausdrücklich für eine private Adresse.",
+      "invalid_auth": "Prüfe den Schlüssel. Nach einem Austausch richte Groly mit dem neuen Schlüssel erneut ein.",
+      "invalid_data": "Prüfe die Groly-Version. Die Antwort war unvollständig oder inkompatibel.",
+      "identity": "Nutze den bisherigen Server und dieselbe Verbindung. Füge andere Verbindungen separat hinzu.",
+      "cannot_connect": "Prüfe Adresse und Netzwerk von Home Assistant aus. Weiterleitungen sind gesperrt.",
+      "tls": "Prüfe Zertifikat, Servernamen und Zertifikatskette.",
+      "limited": "Zu viele Anfragen. Warte mindestens eine Minute.",
+      "forbidden": "Prüfe Eigentümer und Listenfreigabe in Groly.",
+      "missing": "Artikel fehlt. Aktualisiere die Liste.",
+      "invalid": "Prüfe Titel und Zusatzangabe. Verwende jeweils höchstens 512 Zeichen.",
+      "conflict": "Groly wurde geändert. Prüfe vor dem nächsten Versuch die aktuelle Liste.",
+      "changed": "Die Auswahl hat sich geändert. Öffne die Vorschau erneut.",
+      "pending": "Vorgang unbestätigt. Prüfe beide Listen. Trenne bei Bedarf die Zuordnung und prüfe eine neue Vorschau.",
+      "ambiguous": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste.",
+      "waiting": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste.",
+      "alexa": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert.",
+      "stale": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut.",
+      "storage": "Prüfe freien Speicherplatz und Schreibrechte.",
+      "capacity": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100.",
+      "empty": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen.",
+      "already_configured": "Bereits verbunden. Nutze Neu konfigurieren für den Schlüsselwechsel.",
+      "reauth_successful": "Schlüssel aktualisiert.",
+      "reconfigure_successful": "Verbindung aktualisiert.",
+      "no_lists": "Erstelle oder teile zuerst eine weitere Einkaufsliste in Groly.",
+      "no_targets": "Keine freie Alexa-Liste. Richte Alexa Devices ein und prüfe Konto und Listen.",
+      "no_pairs": "Keine Listen verbunden.",
+      "unloaded": "Lade Groly neu oder melde dich erneut an.",
+      "no_missing": "Keine fehlenden Artikel zur Bestätigung. Du kannst direkt auf der Groly-Liste löschen."
+    }
+  },
+  "options": {
+    "step": {
+      "status": {
+        "title": "Verbindungstest",
+        "description": "Letzte Groly-Bestätigung — {last}. Separate Sync-Warnungen — {warnings}. Bestätige für einen erneuten Test."
+      },
+      "pair": {
+        "title": "Zwei Listen auswählen",
+        "description": "Alexas Standardliste „Einkaufsliste“ lässt sich nicht ändern. Verbinde sie mit deiner Hauptliste in Groly. Für andere Listen sag den Namen dazu, zum Beispiel „Alexa, setze Zahnpasta auf die Liste Drogerie.“\n\nFehlt eine neue Liste? Öffne Einstellungen → Geräte & Dienste → [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/) und wähle neben deinem Konto ⋮ → Neu laden.",
+        "data": {
+          "list": "Groly-Liste",
+          "target": "Alexa-Liste"
+        }
+      },
+      "merge": {
+        "title": "Offene Artikel prüfen",
+        "description": "Prüfe leere Listen vorab in Alexa. Amazon erhält Titel und Zusatz als gemeinsamen Text. Künftige Änderungen werden in beide Richtungen übertragen. Identische Artikel werden einmal übernommen.\n\n**{list}** — {local}\n\n**{target}** — {other}\n\n**Übereinstimmungen** — {shared}\n\nAutomatisches Löschen ist endgültig und betrifft nur gekoppelte Artikel bei Amazon. In Groly bleiben sie erledigt. Die Option ist vorausgewählt und kann hier abgewählt werden.",
+        "data": {
+          "approve": "Treffer bestätigen und Listen zusammenführen",
+          "auto_remove": "Beidseitig erledigte Artikel automatisch bei Amazon löschen"
+        }
+      },
+      "unpair": {
+        "title": "Abgleich beenden",
+        "description": "Beide Listen und alle Artikel bleiben erhalten.",
+        "data": {
+          "list": "Groly-Liste"
+        }
+      },
+      "help": {
+        "title": "Listen verwenden",
+        "description": "Öffne das Gerät Groly für Listen, Verbindungsstatus, letzten Listenabruf und Sync-Warnungen. Der letzte Abruf bezieht sich auf Groly. Die Alexa-Zuordnungen siehst du hier über das Zahnrad.\n\nAlexas Standardliste „Einkaufsliste“ lässt sich nicht ändern. Verbinde sie mit deiner Hauptliste in Groly. Für andere Listen sag den Namen dazu, zum Beispiel „Alexa, setze Zahnpasta auf die Liste Drogerie.“\n\nÖffne Aufgabenlisten oder füge pro Liste eine Aufgabenlisten-Karte zum Dashboard hinzu. Erstelle und teile weitere Listen in Groly. Gib Amazon-Zugang und Authenticator-Code nur in [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/) ein. Wähle das Konto und erstelle benannte Listen in der Alexa-App. Füge per Sprache einen eindeutigen Testartikel hinzu, hake ihn in Groly ab und prüfe beide Apps. Bei Verzögerungen prüfe Freigabe, Konto und Verbindungstest. Bestätige Löschungen in Groly oder auf der Groly-Liste in HA."
+      },
+      "remove": {
+        "title": "Auch in Groly löschen?",
+        "description": "Bestätige nur Artikel, die du bewusst in Alexa gelöscht hast. Ohne Bestätigung bleiben sie in Groly.",
+        "data": {
+          "item": "Fehlender Artikel",
+          "approve": "Endgültig in Groly löschen"
+        }
+      },
+      "restore": {
+        "title": "Zuerst in Alexa prüfen",
+        "description": "Ein fehlgeschlagener Abruf kann leer erscheinen. Prüfe die ausgewählte Liste direkt in Alexa, bevor du offene Groly-Artikel kopierst.",
+        "data": {
+          "list": "Listenpaar",
+          "approve": "Die Liste ist wirklich leer. Offene Artikel wiederherstellen."
+        }
+      },
+      "connected_missing": {
+        "title": "Groly",
+        "description": "**Groly** · Verbunden  \nLetzter Kontakt um {last}  \nFreigegebene Listen — {count}\n\n**Alexa** · Optional · [Alexa Devices einrichten](https://my.home-assistant.io/redirect/config_flow_start/?domain=alexa_devices)  \n{paired} von {count} Listen gekoppelt\n\n{pairs}\n\nNicht gekoppelt · {unpaired}\n\nSync-Warnungen — {warnings}",
+        "menu_options": {
+          "status": "Verbindung und erneuter Test",
+          "pair": "Mit Alexa verbinden",
+          "unpair": "Zuordnung trennen",
+          "help": "Einrichtung und Hilfe",
+          "remove": "Alexa-Löschung bestätigen",
+          "restore": "Leere Alexa-Liste wiederherstellen",
+          "cleanup": "Automatisches Löschen bei Amazon"
+        }
+      },
+      "connected_unavailable": {
+        "title": "Groly",
+        "description": "**Groly** · Verbunden  \nLetzter Kontakt um {last}  \nFreigegebene Listen — {count}\n\n**Alexa** · Listen nicht erreichbar. Prüfe das Konto in Alexa Devices.  \n{paired} von {count} Listen gekoppelt\n\n{pairs}\n\nNicht gekoppelt · {unpaired}\n\nSync-Warnungen — {warnings}",
+        "menu_options": {
+          "status": "Verbindung und erneuter Test",
+          "pair": "Mit Alexa verbinden",
+          "unpair": "Zuordnung trennen",
+          "help": "Einrichtung und Hilfe",
+          "remove": "Alexa-Löschung bestätigen",
+          "restore": "Leere Alexa-Liste wiederherstellen",
+          "cleanup": "Automatisches Löschen bei Amazon"
+        }
+      },
+      "connected_available": {
+        "title": "Groly",
+        "description": "**Groly** · Verbunden  \nLetzter Kontakt um {last}  \nFreigegebene Listen — {count}\n\n**Alexa** · Verfügbar  \n{paired} von {count} Listen gekoppelt\n\n{pairs}\n\nNicht gekoppelt · {unpaired}\n\nSync-Warnungen — {warnings}",
+        "menu_options": {
+          "status": "Verbindung und erneuter Test",
+          "pair": "Mit Alexa verbinden",
+          "unpair": "Zuordnung trennen",
+          "help": "Einrichtung und Hilfe",
+          "remove": "Alexa-Löschung bestätigen",
+          "restore": "Leere Alexa-Liste wiederherstellen",
+          "cleanup": "Automatisches Löschen bei Amazon"
+        }
+      },
+      "offline_missing": {
+        "title": "Groly",
+        "description": "**Groly** · Nicht verbunden  \nLetzter Kontakt um {last}  \nFreigegebene Listen — {count}\n\n**Alexa** · Optional · [Alexa Devices einrichten](https://my.home-assistant.io/redirect/config_flow_start/?domain=alexa_devices)  \n{paired} von {count} Listen gekoppelt\n\n{pairs}\n\nNicht gekoppelt · {unpaired}\n\nSync-Warnungen — {warnings}",
+        "menu_options": {
+          "status": "Verbindung und erneuter Test",
+          "pair": "Mit Alexa verbinden",
+          "unpair": "Zuordnung trennen",
+          "help": "Einrichtung und Hilfe",
+          "remove": "Alexa-Löschung bestätigen",
+          "restore": "Leere Alexa-Liste wiederherstellen",
+          "cleanup": "Automatisches Löschen bei Amazon"
+        }
+      },
+      "offline_unavailable": {
+        "title": "Groly",
+        "description": "**Groly** · Nicht verbunden  \nLetzter Kontakt um {last}  \nFreigegebene Listen — {count}\n\n**Alexa** · Listen nicht erreichbar. Prüfe das Konto in Alexa Devices.  \n{paired} von {count} Listen gekoppelt\n\n{pairs}\n\nNicht gekoppelt · {unpaired}\n\nSync-Warnungen — {warnings}",
+        "menu_options": {
+          "status": "Verbindung und erneuter Test",
+          "pair": "Mit Alexa verbinden",
+          "unpair": "Zuordnung trennen",
+          "help": "Einrichtung und Hilfe",
+          "remove": "Alexa-Löschung bestätigen",
+          "restore": "Leere Alexa-Liste wiederherstellen",
+          "cleanup": "Automatisches Löschen bei Amazon"
+        }
+      },
+      "offline_available": {
+        "title": "Groly",
+        "description": "**Groly** · Nicht verbunden  \nLetzter Kontakt um {last}  \nFreigegebene Listen — {count}\n\n**Alexa** · Verfügbar  \n{paired} von {count} Listen gekoppelt\n\n{pairs}\n\nNicht gekoppelt · {unpaired}\n\nSync-Warnungen — {warnings}",
+        "menu_options": {
+          "status": "Verbindung und erneuter Test",
+          "pair": "Mit Alexa verbinden",
+          "unpair": "Zuordnung trennen",
+          "help": "Einrichtung und Hilfe",
+          "remove": "Alexa-Löschung bestätigen",
+          "restore": "Leere Alexa-Liste wiederherstellen",
+          "cleanup": "Automatisches Löschen bei Amazon"
+        }
+      },
+      "history": {
+        "title": "Erledigte Artikel vor dem Koppeln",
+        "description": "**{target}** · Gelesen wurden {active} offene und {done} erledigte Artikel. Alexa liefert höchstens 100 auf einmal. Weitere Artikel können fehlen. Ohne Haken bleibt alles erhalten. Das Löschen ist endgültig und erfolgt sofort, auch wenn du die Kopplung danach abbrichst.",
+        "data": {
+          "delete": "Diese erledigten Artikel einmalig nur bei Amazon löschen"
+        }
+      },
+      "cleanup": {
+        "title": "Automatisches Löschen bei Amazon",
+        "description": "Ein Häkchen aktiviert das automatische Löschen für diese Liste. Entferne das Häkchen zum Ausschalten. Mit **OK** speicherst du alle Einstellungen zusammen.\n\nSobald Groly und Alexa einen gekoppelten Artikel als erledigt führen, wird er bei Amazon endgültig gelöscht. Das gilt auch für bereits synchronisierte erledigte Artikel. In Groly bleiben sie erhalten. So bleibt die Alexa-Liste klein und erreicht seltener die Abrufgrenze von 100 Einträgen.",
+        "data": {
+          "enabled": "Aktiv für diese Groly-Listen"
+        }
+      }
+    },
+    "error": {
+      "address": "Gib die Serveradresse ohne Pfad, Benutzername oder Abfrage ein.",
+      "http": "Nutze HTTPS oder erlaube HTTP ausdrücklich für eine private Adresse.",
+      "invalid_auth": "Prüfe den Schlüssel. Nach einem Austausch richte Groly mit dem neuen Schlüssel erneut ein.",
+      "invalid_data": "Prüfe die Groly-Version. Die Antwort war unvollständig oder inkompatibel.",
+      "identity": "Nutze den bisherigen Server und dieselbe Verbindung. Füge andere Verbindungen separat hinzu.",
+      "cannot_connect": "Prüfe Adresse und Netzwerk von Home Assistant aus. Weiterleitungen sind gesperrt.",
+      "tls": "Prüfe Zertifikat, Servernamen und Zertifikatskette.",
+      "limited": "Zu viele Anfragen. Warte mindestens eine Minute.",
+      "forbidden": "Prüfe Eigentümer und Listenfreigabe in Groly.",
+      "missing": "Artikel fehlt. Aktualisiere die Liste.",
+      "invalid": "Prüfe Titel und Zusatzangabe. Verwende jeweils höchstens 512 Zeichen.",
+      "conflict": "Groly wurde geändert. Prüfe vor dem nächsten Versuch die aktuelle Liste.",
+      "changed": "Die Auswahl hat sich geändert. Öffne die Vorschau erneut.",
+      "pending": "Vorgang unbestätigt. Prüfe beide Listen. Trenne bei Bedarf die Zuordnung und prüfe eine neue Vorschau.",
+      "ambiguous": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste.",
+      "waiting": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste.",
+      "alexa": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert.",
+      "stale": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut.",
+      "storage": "Prüfe freien Speicherplatz und Schreibrechte.",
+      "capacity": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100.",
+      "empty": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen."
+    },
+    "abort": {
+      "address": "Gib die Serveradresse ohne Pfad, Benutzername oder Abfrage ein.",
+      "http": "Nutze HTTPS oder erlaube HTTP ausdrücklich für eine private Adresse.",
+      "invalid_auth": "Prüfe den Schlüssel. Nach einem Austausch richte Groly mit dem neuen Schlüssel erneut ein.",
+      "invalid_data": "Prüfe die Groly-Version. Die Antwort war unvollständig oder inkompatibel.",
+      "identity": "Nutze den bisherigen Server und dieselbe Verbindung. Füge andere Verbindungen separat hinzu.",
+      "cannot_connect": "Prüfe Adresse und Netzwerk von Home Assistant aus. Weiterleitungen sind gesperrt.",
+      "tls": "Prüfe Zertifikat, Servernamen und Zertifikatskette.",
+      "limited": "Zu viele Anfragen. Warte mindestens eine Minute.",
+      "forbidden": "Prüfe Eigentümer und Listenfreigabe in Groly.",
+      "missing": "Artikel fehlt. Aktualisiere die Liste.",
+      "invalid": "Prüfe Titel und Zusatzangabe. Verwende jeweils höchstens 512 Zeichen.",
+      "conflict": "Groly wurde geändert. Prüfe vor dem nächsten Versuch die aktuelle Liste.",
+      "changed": "Die Auswahl hat sich geändert. Öffne die Vorschau erneut.",
+      "pending": "Vorgang unbestätigt. Prüfe beide Listen. Trenne bei Bedarf die Zuordnung und prüfe eine neue Vorschau.",
+      "ambiguous": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste.",
+      "waiting": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste.",
+      "alexa": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert.",
+      "stale": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut.",
+      "storage": "Prüfe freien Speicherplatz und Schreibrechte.",
+      "capacity": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100.",
+      "empty": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen.",
+      "already_configured": "Bereits verbunden. Nutze Neu konfigurieren für den Schlüsselwechsel.",
+      "reauth_successful": "Schlüssel aktualisiert.",
+      "reconfigure_successful": "Verbindung aktualisiert.",
+      "no_lists": "Erstelle oder teile zuerst eine weitere Einkaufsliste in Groly.",
+      "no_targets": "Keine freie Alexa-Liste. Prüfe dein Konto in Alexa Devices oder richte die Integration unter Einstellungen → Geräte & Dienste → Integration hinzufügen ein.",
+      "no_pairs": "Keine Listen verbunden.",
+      "unloaded": "Lade Groly neu oder melde dich erneut an.",
+      "no_missing": "Keine fehlenden Artikel zur Bestätigung. Du kannst direkt auf der Groly-Liste löschen.",
+      "cleanup_failed": "Vorgang gestoppt. Einige Artikel können schon gelöscht sein. Prüfe die Alexa-Liste vor einem neuen Versuch."
+    },
+    "progress": {
+      "cleaning": "Erledigte Artikel werden einzeln bei Amazon gelöscht. Das kann einige Minuten dauern."
+    }
+  },
+  "exceptions": {
+    "address": {
+      "message": "Gib die Serveradresse ohne Pfad, Benutzername oder Abfrage ein."
+    },
+    "http": {
+      "message": "Nutze HTTPS oder erlaube HTTP ausdrücklich für eine private Adresse."
+    },
+    "invalid_auth": {
+      "message": "Prüfe den Schlüssel. Nach einem Austausch richte Groly mit dem neuen Schlüssel erneut ein."
+    },
+    "invalid_data": {
+      "message": "Prüfe die Groly-Version. Die Antwort war unvollständig oder inkompatibel."
+    },
+    "identity": {
+      "message": "Nutze den bisherigen Server und dieselbe Verbindung. Füge andere Verbindungen separat hinzu."
+    },
+    "cannot_connect": {
+      "message": "Prüfe Adresse und Netzwerk von Home Assistant aus. Weiterleitungen sind gesperrt."
+    },
+    "tls": {
+      "message": "Prüfe Zertifikat, Servernamen und Zertifikatskette."
+    },
+    "limited": {
+      "message": "Zu viele Anfragen. Warte mindestens eine Minute."
+    },
+    "forbidden": {
+      "message": "Prüfe Eigentümer und Listenfreigabe in Groly."
+    },
+    "missing": {
+      "message": "Artikel fehlt. Aktualisiere die Liste."
+    },
+    "invalid": {
+      "message": "Prüfe Titel und Zusatzangabe. Verwende jeweils höchstens 512 Zeichen."
+    },
+    "conflict": {
+      "message": "Groly wurde geändert. Prüfe vor dem nächsten Versuch die aktuelle Liste."
+    },
+    "changed": {
+      "message": "Die Auswahl hat sich geändert. Öffne die Vorschau erneut."
+    },
+    "pending": {
+      "message": "Vorgang unbestätigt. Prüfe beide Listen. Trenne bei Bedarf die Zuordnung und prüfe eine neue Vorschau."
+    },
+    "ambiguous": {
+      "message": "Bereinige zunächst doppelte offene Artikel mit gleichem Titel und Zusatz auf jeder Liste."
+    },
+    "waiting": {
+      "message": "Alexa meldet einen gekoppelten Artikel nicht. Er bleibt in Groly und wird bei Amazon nicht automatisch neu angelegt. Prüfe die Alexa-Liste."
+    },
+    "alexa": {
+      "message": "Prüfe Konto und Liste in Alexa Devices. Der Abgleich dieser Liste pausiert."
+    },
+    "stale": {
+      "message": "Seit drei Minuten keine Bestätigung. Teste die Verbindung erneut."
+    },
+    "storage": {
+      "message": "Prüfe freien Speicherplatz und Schreibrechte."
+    },
+    "capacity": {
+      "message": "Alexa liefert möglicherweise nur 100 Artikel. Reduziere die Liste einschließlich erledigter Artikel auf unter 100."
+    },
+    "empty": {
+      "message": "Prüfe die leere Liste in Alexa und wähle dann Wiederherstellen in den Groly-Optionen."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "groly": {
+        "name": "Verbindung"
+      },
+      "alexa": {
+        "name": "Alexa verfügbar"
+      }
+    },
+    "sensor": {
+      "last_sync": {
+        "name": "Letzter Listenabruf"
+      },
+      "lists": {
+        "name": "Freigegebene Listen"
+      },
+      "paired": {
+        "name": "Mit Alexa gekoppelte Listen"
+      },
+      "warnings": {
+        "name": "Sync-Warnungen"
+      },
+      "auto_remove": {
+        "name": "{list} – Automatisches Löschen",
+        "state": {
+          "enabled": "Aktiviert",
+          "disabled": "Deaktiviert"
+        }
+      }
+    }
+  }
+}

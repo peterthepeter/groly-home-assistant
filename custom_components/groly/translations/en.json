@@ -1,0 +1,379 @@
+{
+  "title": "Groly",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Groly",
+        "description": "In Groly, open Settings → Integrations → Home Assistant. Copy the address and key separately. Only shopping lists you own and share will appear.",
+        "data": {
+          "url": "Server address",
+          "key": "Groly key",
+          "allow_http": "Allow local HTTP for this connection"
+        },
+        "data_description": {
+          "url": "For example https://groly.example.com. Use an address reachable from Home Assistant.",
+          "key": "Paste the key displayed in Groly. Protect Home Assistant backups.",
+          "allow_http": "HTTP sends the key and shopping data in plain text. Use only on a trusted private network."
+        }
+      },
+      "confirm": {
+        "title": "Server and key verified",
+        "description": "Shared lists found — {count}. Confirm to finish connecting. If none appear, enable lists in Groly."
+      }
+    },
+    "create_entry": {
+      "connected": "Connected at {last}. Find your lists ({count}) under To-do lists.\n\nTo share individual lists with Alexa, open the settings gear for Groly and choose Pair with Alexa."
+    },
+    "error": {
+      "address": "Enter the server address without a path, user name or query.",
+      "http": "Use HTTPS or explicitly allow HTTP for a private address.",
+      "invalid_auth": "Check the key. After replacement, reconfigure Groly with the new key.",
+      "invalid_data": "Check the Groly version. The response was incomplete or incompatible.",
+      "identity": "Use the original server and connection. Add a separate entry for a different connection.",
+      "cannot_connect": "Check the address and network from Home Assistant. Redirects are blocked.",
+      "tls": "Check the server certificate, hostname and trust chain.",
+      "limited": "Too many requests. Wait at least one minute.",
+      "forbidden": "Check ownership and list access in Groly.",
+      "missing": "Item unavailable. Refresh the list.",
+      "invalid": "Check the title and details. Use up to 512 characters each.",
+      "conflict": "Groly changed. Review the current list before retrying.",
+      "changed": "The selection changed. Open the preview again.",
+      "pending": "Unconfirmed operation. Check both lists before retrying. If needed, unpair and review a new preview.",
+      "ambiguous": "Resolve duplicate open titles and details on each list first.",
+      "waiting": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list.",
+      "alexa": "Check the account and list in Alexa Devices. Sync is paused for this list.",
+      "stale": "No confirmation for three minutes. Test the connection again.",
+      "storage": "Check available disk space and storage permissions.",
+      "capacity": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items.",
+      "empty": "Verify the empty list in Alexa, then choose Restore in Groly options."
+    },
+    "abort": {
+      "address": "Enter the server address without a path, user name or query.",
+      "http": "Use HTTPS or explicitly allow HTTP for a private address.",
+      "invalid_auth": "Check the key. After replacement, reconfigure Groly with the new key.",
+      "invalid_data": "Check the Groly version. The response was incomplete or incompatible.",
+      "identity": "Use the original server and connection. Add a separate entry for a different connection.",
+      "cannot_connect": "Check the address and network from Home Assistant. Redirects are blocked.",
+      "tls": "Check the server certificate, hostname and trust chain.",
+      "limited": "Too many requests. Wait at least one minute.",
+      "forbidden": "Check ownership and list access in Groly.",
+      "missing": "Item unavailable. Refresh the list.",
+      "invalid": "Check the title and details. Use up to 512 characters each.",
+      "conflict": "Groly changed. Review the current list before retrying.",
+      "changed": "The selection changed. Open the preview again.",
+      "pending": "Unconfirmed operation. Check both lists before retrying. If needed, unpair and review a new preview.",
+      "ambiguous": "Resolve duplicate open titles and details on each list first.",
+      "waiting": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list.",
+      "alexa": "Check the account and list in Alexa Devices. Sync is paused for this list.",
+      "stale": "No confirmation for three minutes. Test the connection again.",
+      "storage": "Check available disk space and storage permissions.",
+      "capacity": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items.",
+      "empty": "Verify the empty list in Alexa, then choose Restore in Groly options.",
+      "already_configured": "Already connected. Use Reconfigure to replace the key.",
+      "reauth_successful": "Key updated.",
+      "reconfigure_successful": "Connection updated.",
+      "no_lists": "Create or share another shopping list in Groly first.",
+      "no_targets": "No free Alexa list. Set up Alexa Devices and check your account and lists.",
+      "no_pairs": "No paired lists.",
+      "unloaded": "Reload Groly or reauthenticate first.",
+      "no_missing": "No missing items awaiting confirmation. You can delete directly in the Groly list."
+    }
+  },
+  "options": {
+    "step": {
+      "status": {
+        "title": "Connection test",
+        "description": "Last Groly confirmation — {last}. Separate sync warnings — {warnings}. Submit to test again."
+      },
+      "pair": {
+        "title": "Choose two lists",
+        "description": "Alexa’s default Shopping List cannot be changed. Pair it with your main Groly list. For other lists, say the list name, for example “Alexa, add charcoal to my Picnic list.”\n\nIf a new list is missing, go to Settings → Devices & services → [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/) and select ⋮ → Reload next to your account.",
+        "data": {
+          "list": "Groly list",
+          "target": "Alexa list"
+        }
+      },
+      "merge": {
+        "title": "Review open items",
+        "description": "Check empty lists in Alexa before approving. Amazon receives titles and details combined as text. Both lists will share future changes. Exact matches are merged once.\n\n**{list}** — {local}\n\n**{target}** — {other}\n\n**Matches** — {shared}\n\nAutomatic deletion is permanent and only affects linked items on Amazon. They stay completed in Groly. This option is selected by default. Uncheck it here to opt out.",
+        "data": {
+          "approve": "Confirm matches and merge lists",
+          "auto_remove": "Automatically delete items completed on both sides from Amazon"
+        }
+      },
+      "unpair": {
+        "title": "Stop sharing",
+        "description": "Both lists and all items remain.",
+        "data": {
+          "list": "Groly list"
+        }
+      },
+      "help": {
+        "title": "Using your lists",
+        "description": "Open the Groly device for lists, connectivity, the last Groly list refresh and sync warnings. Use the settings gear to review Alexa pairings.\n\nAlexa’s default Shopping List cannot be changed. Pair it with your main Groly list. For other lists, say the list name, for example “Alexa, add charcoal to my Picnic list.”\n\nOpen To-do lists or add a To-do list card per list to your dashboard. Create and share more lists in Groly. Enter Amazon credentials and the authenticator code only in [Alexa Devices](https://www.home-assistant.io/integrations/alexa_devices/). Select the account and create named lists in the Alexa app. Add a unique test item by voice, check it off in Groly and check both apps. If delayed, check list access, the selected account and the connection test. Delete in Groly or its Home Assistant list to confirm removal."
+      },
+      "remove": {
+        "title": "Delete in Groly too?",
+        "description": "Only confirm items you deliberately deleted in Alexa. Without confirmation they stay in Groly.",
+        "data": {
+          "item": "Missing item",
+          "approve": "Permanently delete in Groly"
+        }
+      },
+      "restore": {
+        "title": "Verify in Alexa first",
+        "description": "A failed read can look empty. Check the selected list directly in Alexa before copying open Groly items.",
+        "data": {
+          "list": "List pair",
+          "approve": "I verified the empty list. Restore open items."
+        }
+      },
+      "connected_missing": {
+        "title": "Groly",
+        "description": "**Groly** · Connected  \nLast contact at {last}  \nShared lists — {count}\n\n**Alexa** · Optional · [Set up Alexa Devices](https://my.home-assistant.io/redirect/config_flow_start/?domain=alexa_devices)  \n{paired} of {count} lists paired\n\n{pairs}\n\nNot paired · {unpaired}\n\nSync warnings — {warnings}",
+        "menu_options": {
+          "status": "Connection and retest",
+          "pair": "Pair with Alexa",
+          "unpair": "Unpair lists",
+          "help": "Setup and troubleshooting",
+          "remove": "Confirm an Alexa removal",
+          "restore": "Restore an empty Alexa list",
+          "cleanup": "Automatic deletion on Amazon"
+        }
+      },
+      "connected_unavailable": {
+        "title": "Groly",
+        "description": "**Groly** · Connected  \nLast contact at {last}  \nShared lists — {count}\n\n**Alexa** · Lists unavailable. Check your Alexa Devices account.  \n{paired} of {count} lists paired\n\n{pairs}\n\nNot paired · {unpaired}\n\nSync warnings — {warnings}",
+        "menu_options": {
+          "status": "Connection and retest",
+          "pair": "Pair with Alexa",
+          "unpair": "Unpair lists",
+          "help": "Setup and troubleshooting",
+          "remove": "Confirm an Alexa removal",
+          "restore": "Restore an empty Alexa list",
+          "cleanup": "Automatic deletion on Amazon"
+        }
+      },
+      "connected_available": {
+        "title": "Groly",
+        "description": "**Groly** · Connected  \nLast contact at {last}  \nShared lists — {count}\n\n**Alexa** · Available  \n{paired} of {count} lists paired\n\n{pairs}\n\nNot paired · {unpaired}\n\nSync warnings — {warnings}",
+        "menu_options": {
+          "status": "Connection and retest",
+          "pair": "Pair with Alexa",
+          "unpair": "Unpair lists",
+          "help": "Setup and troubleshooting",
+          "remove": "Confirm an Alexa removal",
+          "restore": "Restore an empty Alexa list",
+          "cleanup": "Automatic deletion on Amazon"
+        }
+      },
+      "offline_missing": {
+        "title": "Groly",
+        "description": "**Groly** · Disconnected  \nLast contact at {last}  \nShared lists — {count}\n\n**Alexa** · Optional · [Set up Alexa Devices](https://my.home-assistant.io/redirect/config_flow_start/?domain=alexa_devices)  \n{paired} of {count} lists paired\n\n{pairs}\n\nNot paired · {unpaired}\n\nSync warnings — {warnings}",
+        "menu_options": {
+          "status": "Connection and retest",
+          "pair": "Pair with Alexa",
+          "unpair": "Unpair lists",
+          "help": "Setup and troubleshooting",
+          "remove": "Confirm an Alexa removal",
+          "restore": "Restore an empty Alexa list",
+          "cleanup": "Automatic deletion on Amazon"
+        }
+      },
+      "offline_unavailable": {
+        "title": "Groly",
+        "description": "**Groly** · Disconnected  \nLast contact at {last}  \nShared lists — {count}\n\n**Alexa** · Lists unavailable. Check your Alexa Devices account.  \n{paired} of {count} lists paired\n\n{pairs}\n\nNot paired · {unpaired}\n\nSync warnings — {warnings}",
+        "menu_options": {
+          "status": "Connection and retest",
+          "pair": "Pair with Alexa",
+          "unpair": "Unpair lists",
+          "help": "Setup and troubleshooting",
+          "remove": "Confirm an Alexa removal",
+          "restore": "Restore an empty Alexa list",
+          "cleanup": "Automatic deletion on Amazon"
+        }
+      },
+      "offline_available": {
+        "title": "Groly",
+        "description": "**Groly** · Disconnected  \nLast contact at {last}  \nShared lists — {count}\n\n**Alexa** · Available  \n{paired} of {count} lists paired\n\n{pairs}\n\nNot paired · {unpaired}\n\nSync warnings — {warnings}",
+        "menu_options": {
+          "status": "Connection and retest",
+          "pair": "Pair with Alexa",
+          "unpair": "Unpair lists",
+          "help": "Setup and troubleshooting",
+          "remove": "Confirm an Alexa removal",
+          "restore": "Restore an empty Alexa list",
+          "cleanup": "Automatic deletion on Amazon"
+        }
+      },
+      "history": {
+        "title": "Completed items before pairing",
+        "description": "**{target}** · Read {active} open and {done} completed items. Alexa returns at most 100 at once. More may exist. Leave unchecked to keep all items. Deletion is immediate and permanent even if you cancel pairing afterwards.",
+        "data": {
+          "delete": "Delete these completed items once from Amazon only"
+        }
+      },
+      "cleanup": {
+        "title": "Automatic deletion on Amazon",
+        "description": "Check a list to enable automatic deletion. Uncheck it to turn it off. Select **OK** to save all settings together.\n\nOnce Groly and Alexa both show a linked item as completed, it is permanently deleted from Amazon. This includes previously synced completed items. Groly keeps them. This helps keep Alexa lists below the retrieval limit of 100 items.",
+        "data": {
+          "enabled": "Enabled for these Groly lists"
+        }
+      }
+    },
+    "error": {
+      "address": "Enter the server address without a path, user name or query.",
+      "http": "Use HTTPS or explicitly allow HTTP for a private address.",
+      "invalid_auth": "Check the key. After replacement, reconfigure Groly with the new key.",
+      "invalid_data": "Check the Groly version. The response was incomplete or incompatible.",
+      "identity": "Use the original server and connection. Add a separate entry for a different connection.",
+      "cannot_connect": "Check the address and network from Home Assistant. Redirects are blocked.",
+      "tls": "Check the server certificate, hostname and trust chain.",
+      "limited": "Too many requests. Wait at least one minute.",
+      "forbidden": "Check ownership and list access in Groly.",
+      "missing": "Item unavailable. Refresh the list.",
+      "invalid": "Check the title and details. Use up to 512 characters each.",
+      "conflict": "Groly changed. Review the current list before retrying.",
+      "changed": "The selection changed. Open the preview again.",
+      "pending": "Unconfirmed operation. Check both lists before retrying. If needed, unpair and review a new preview.",
+      "ambiguous": "Resolve duplicate open titles and details on each list first.",
+      "waiting": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list.",
+      "alexa": "Check the account and list in Alexa Devices. Sync is paused for this list.",
+      "stale": "No confirmation for three minutes. Test the connection again.",
+      "storage": "Check available disk space and storage permissions.",
+      "capacity": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items.",
+      "empty": "Verify the empty list in Alexa, then choose Restore in Groly options."
+    },
+    "abort": {
+      "address": "Enter the server address without a path, user name or query.",
+      "http": "Use HTTPS or explicitly allow HTTP for a private address.",
+      "invalid_auth": "Check the key. After replacement, reconfigure Groly with the new key.",
+      "invalid_data": "Check the Groly version. The response was incomplete or incompatible.",
+      "identity": "Use the original server and connection. Add a separate entry for a different connection.",
+      "cannot_connect": "Check the address and network from Home Assistant. Redirects are blocked.",
+      "tls": "Check the server certificate, hostname and trust chain.",
+      "limited": "Too many requests. Wait at least one minute.",
+      "forbidden": "Check ownership and list access in Groly.",
+      "missing": "Item unavailable. Refresh the list.",
+      "invalid": "Check the title and details. Use up to 512 characters each.",
+      "conflict": "Groly changed. Review the current list before retrying.",
+      "changed": "The selection changed. Open the preview again.",
+      "pending": "Unconfirmed operation. Check both lists before retrying. If needed, unpair and review a new preview.",
+      "ambiguous": "Resolve duplicate open titles and details on each list first.",
+      "waiting": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list.",
+      "alexa": "Check the account and list in Alexa Devices. Sync is paused for this list.",
+      "stale": "No confirmation for three minutes. Test the connection again.",
+      "storage": "Check available disk space and storage permissions.",
+      "capacity": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items.",
+      "empty": "Verify the empty list in Alexa, then choose Restore in Groly options.",
+      "already_configured": "Already connected. Use Reconfigure to replace the key.",
+      "reauth_successful": "Key updated.",
+      "reconfigure_successful": "Connection updated.",
+      "no_lists": "Create or share another shopping list in Groly first.",
+      "no_targets": "No free Alexa list. Check your account in Alexa Devices or set it up under Settings → Devices & services → Add integration.",
+      "no_pairs": "No paired lists.",
+      "unloaded": "Reload Groly or reauthenticate first.",
+      "no_missing": "No missing items awaiting confirmation. You can delete directly in the Groly list.",
+      "cleanup_failed": "Stopped. Some items may already have been deleted. Check the Alexa list before retrying."
+    },
+    "progress": {
+      "cleaning": "Deleting completed items from Amazon individually. This may take a few minutes."
+    }
+  },
+  "exceptions": {
+    "address": {
+      "message": "Enter the server address without a path, user name or query."
+    },
+    "http": {
+      "message": "Use HTTPS or explicitly allow HTTP for a private address."
+    },
+    "invalid_auth": {
+      "message": "Check the key. After replacement, reconfigure Groly with the new key."
+    },
+    "invalid_data": {
+      "message": "Check the Groly version. The response was incomplete or incompatible."
+    },
+    "identity": {
+      "message": "Use the original server and connection. Add a separate entry for a different connection."
+    },
+    "cannot_connect": {
+      "message": "Check the address and network from Home Assistant. Redirects are blocked."
+    },
+    "tls": {
+      "message": "Check the server certificate, hostname and trust chain."
+    },
+    "limited": {
+      "message": "Too many requests. Wait at least one minute."
+    },
+    "forbidden": {
+      "message": "Check ownership and list access in Groly."
+    },
+    "missing": {
+      "message": "Item unavailable. Refresh the list."
+    },
+    "invalid": {
+      "message": "Check the title and details. Use up to 512 characters each."
+    },
+    "conflict": {
+      "message": "Groly changed. Review the current list before retrying."
+    },
+    "changed": {
+      "message": "The selection changed. Open the preview again."
+    },
+    "pending": {
+      "message": "Unconfirmed operation. Check both lists before retrying. If needed, unpair and review a new preview."
+    },
+    "ambiguous": {
+      "message": "Resolve duplicate open titles and details on each list first."
+    },
+    "waiting": {
+      "message": "Alexa omitted a linked item. It stays in Groly without being recreated on Amazon. Check the Alexa list."
+    },
+    "alexa": {
+      "message": "Check the account and list in Alexa Devices. Sync is paused for this list."
+    },
+    "stale": {
+      "message": "No confirmation for three minutes. Test the connection again."
+    },
+    "storage": {
+      "message": "Check available disk space and storage permissions."
+    },
+    "capacity": {
+      "message": "Alexa may only return 100 items. Reduce the list to fewer than 100, including completed items."
+    },
+    "empty": {
+      "message": "Verify the empty list in Alexa, then choose Restore in Groly options."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "groly": {
+        "name": "Connection"
+      },
+      "alexa": {
+        "name": "Alexa available"
+      }
+    },
+    "sensor": {
+      "last_sync": {
+        "name": "Last list refresh"
+      },
+      "lists": {
+        "name": "Shared lists"
+      },
+      "paired": {
+        "name": "Lists paired with Alexa"
+      },
+      "warnings": {
+        "name": "Sync warnings"
+      },
+      "auto_remove": {
+        "name": "{list} – Automatic deletion",
+        "state": {
+          "enabled": "Enabled",
+          "disabled": "Disabled"
+        }
+      }
+    }
+  }
+}
